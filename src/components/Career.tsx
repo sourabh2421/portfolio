@@ -16,20 +16,6 @@ const Career = () => {
             <div className="career-info-in">
               <div className="career-role">
                 <h4>Full Stack Developer</h4>
-                <h5>Nurture Dream</h5>
-              </div>
-              <h3>2024</h3>
-            </div>
-            <p>
-              Developed the complete design and development of a US-based kids
-              school platform, Nurture Dream. The website allows teachers to
-              upload tasks and students to complete and submit those tasks.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Full Stack Developer</h4>
                 <h5>Delhi Bytes</h5>
               </div>
               <h3>2025</h3>

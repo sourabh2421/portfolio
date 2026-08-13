@@ -1,9 +1,52 @@
 import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
 
-const projects = [
+export interface Project {
+  title: string;
+  category: string;
+  tools: string;
+  image: string;
+  link?: string;
+}
+
+const projects: Project[] = [
+  {
+    title: "Quill-Rest",
+    category: "E-Commerce Bedding & Comfort Platform",
+    tools: "Next.js, Framer Motion, Express, MongoDB",
+    image: "/images/quill-rest.png",
+    link: "https://quill-rest.vercel.app",
+  },
+  {
+    title: "Kashish Fashion",
+    category: "Indian Ethnic Wear E-Commerce",
+    tools: "Next.js, Tailwind CSS, MongoDB, Express, Razorpay",
+    image: "/images/kashish-fashion.png",
+    link: "https://kashish-fashion.vercel.app",
+  },
+  {
+    title: "Roadster",
+    category: "Automobile Booking & Review System",
+    tools: "React.js, Tailwind CSS, MongoDB, Express",
+    image: "/images/roadster.jpg",
+    link: "https://roadster-sepia.vercel.app",
+  },
+  {
+    title: "Veleaura",
+    category: "Cosmetic Business Portfolio & Showcase",
+    tools: "React.js, Tailwind CSS, Lenis, WhatsApp Integration",
+    image: "/images/veleaura.png",
+    link: "https://veleaura.vercel.app",
+  },
+  {
+    title: "Parma Academy",
+    category: "School Website Design & Deployment",
+    tools: "React.js, Frontend Design, Deployment",
+    image: "/images/parma-academy.png",
+    link: "https://parmaacademy.com/icse-school-in-ayodhya",
+  },
   {
     title: "Bitrix12 Task Checklist",
     category: "Task Management Application",
@@ -15,12 +58,6 @@ const projects = [
     category: "Location Discovery Web App",
     tools: "React.js, Maps Integration, UI/UX Design",
     image: "/images/spotly.png",
-  },
-  {
-    title: "Parma Academy",
-    category: "School Website Design & Deployment",
-    tools: "React.js, Frontend Design, Deployment",
-    image: "/images/parma-academy.png",
   },
   {
     title: "Animeprix",
@@ -95,10 +132,23 @@ const Work = () => {
                   <div className="carousel-content">
                     <div className="carousel-info">
                       <div className="carousel-number">
-                        <h3>0{index + 1}</h3>
+                        <h3>{index + 1 < 10 ? `0${index + 1}` : index + 1}</h3>
                       </div>
                       <div className="carousel-details">
-                        <h4>{project.title}</h4>
+                        <h4>
+                          {project.link ? (
+                            <a
+                              href={project.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="project-title-link"
+                            >
+                              {project.title} <MdArrowOutward className="title-link-icon" />
+                            </a>
+                          ) : (
+                            project.title
+                          )}
+                        </h4>
                         <p className="carousel-category">
                           {project.category}
                         </p>
@@ -106,10 +156,20 @@ const Work = () => {
                           <span className="tools-label">Tools & Features</span>
                           <p>{project.tools}</p>
                         </div>
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="visit-project-btn"
+                          >
+                            Live Demo <MdArrowOutward />
+                          </a>
+                        )}
                       </div>
                     </div>
                     <div className="carousel-image-wrapper">
-                      <WorkImage image={project.image} alt={project.title} />
+                      <WorkImage image={project.image} alt={project.title} link={project.link} />
                     </div>
                   </div>
                 </div>
