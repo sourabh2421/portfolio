@@ -4,6 +4,8 @@ Personal portfolio website for Sourabh Singh, Full Stack Developer. It
 presents his background, career, tech stack, and selected projects, with a
 downloadable resume and links to GitHub, LinkedIn, and Instagram.
 
+**Live:** https://portfolio-cyan-kappa-3cwz37c83c.vercel.app
+
 ![Portfolio preview](public/images/preview.png)
 
 ## Features
